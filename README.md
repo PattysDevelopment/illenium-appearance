@@ -17,8 +17,9 @@ Discord: https://discord.illenium.dev
 - [qb-core](https://github.com/qbcore-fivem/qb-core): legacy; QBCore is no longer developed for FiveM upstream
 - [ESX Legacy](https://github.com/esx-framework/esx_core) (es_extended 1.16+)
 - [ox_core](https://github.com/overextended/ox_core)
+- [ND Framework](https://github.com/ND-Framework/ND_Core) (ND_Core): characters and persistence only, shops are always free
 
-The framework is detected once at startup, in this order: `qbx_core`, `ox_core`, `es_extended`, `qb-core` (only started resources count). To force one, set a replicated convar before starting the resource, e.g. `setr illenium:framework qbx` (`qbx`, `qb`, `esx` or `ox`).
+The framework is detected once at startup, in this order: `qbx_core`, `ox_core`, `es_extended`, `qb-core`, `ND_Core` (only started resources count). To force one, set a replicated convar before starting the resource, e.g. `setr illenium:framework qbx` (`qbx`, `qb`, `esx`, `ox` or `nd`).
 
 ## Dependencies
 
@@ -80,6 +81,14 @@ Resources that list `esx_skin` or `skinchanger` in their `dependencies` (`esx_ba
 ```lua
 provides { "esx_skin", "skinchanger" }
 ```
+
+### ND Framework (ND_Core)
+
+- Used for identity only: `Framework.HasMoney` / `RemoveMoney` / `AddMoney` always succeed without reading or changing ND cash or bank, so a player with $0 is never refused at a shop.
+- The character key is the ND `charid` (as a string). Appearances are stored in `playerskins` and every save is also written to the ND character's `metadata.clothing` (and saved at once). A character without a `playerskins` row is read from `metadata.clothing` (ND_Characters' `{ model, appearance }` or a bare appearance) until its next save.
+- `ND:characterLoaded` loads the saved look, or opens the one-time creation editor (no exit) for a character without one. `ND:characterUnloaded` clears tattoos and the forced appearance.
+- No gangs; jobs are ND groups with `isJob`. Clothing rooms and job outfits are not set up by default.
+- `Config.DisabledStoreTypes` (default `{ clothing = true, surgeon = true }`) removes those stores; `Config.PersistExternalClothing` saves clothes put on by other resources (vMenu) as a clothes-only save.
 
 ### ox_core
 

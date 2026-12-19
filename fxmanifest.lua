@@ -28,6 +28,7 @@ client_scripts {
   "client/framework/esx/compatibility.lua",
   "client/framework/esx/main.lua",
   "client/framework/ox/main.lua",
+  "client/framework/nd/main.lua",
   "client/target/target.lua",
   "client/target/qb.lua",
   "client/target/ox.lua",
@@ -48,6 +49,7 @@ client_scripts {
   "client/outfitbag.lua",
   "client/clothingitems.lua",
   "client/exports.lua",
+  "client/externalclothing.lua",
 }
 
 server_scripts {
@@ -70,6 +72,7 @@ server_scripts {
   "server/framework/esx/callbacks.lua",
   "server/framework/esx/management.lua",
   "server/framework/ox/main.lua",
+  "server/framework/nd/main.lua",
   "server/util.lua",
   "server/validation.lua",
   "server/server.lua",
@@ -87,6 +90,7 @@ server_scripts {
 
 shared_scripts {
   "shared/config.lua",
+  "shared/stores.lua",
   "shared/defaults.lua",
   "shared/blacklist.lua",
   "shared/whitelist.lua",

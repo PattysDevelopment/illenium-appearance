@@ -2,14 +2,16 @@ Config = {}
 
 Config.Debug = false
 
-Config.ClothingCost = 100
-Config.BarberCost = 100
-Config.TattooCost = 100
-Config.SurgeonCost = 100
+-- No economy (ND Framework is used for characters only): every shop is free. On ND_Core the framework layer never reads
+-- or changes cash / bank either (server/framework/nd/main.lua), so these stay 0 as a second guard.
+Config.ClothingCost = 0
+Config.BarberCost = 0
+Config.TattooCost = 0
+Config.SurgeonCost = 0
 -- A store can override its type's price with `cost = <amount>` in Config.Stores below
 Config.PurchaseRequiresStore = true -- Refuse shop purchases unless the player is at a Config.Stores store of that type (OneSync only); disable if other resources open the shops elsewhere
 
-Config.ChargePerTattoo = true -- Charge players per tattoo. Config.TattooCost will become the cost of 1 tattoo. The cost can be overridden by adding `cost` key in shared/tattoos.lua for specific tattoos
+Config.ChargePerTattoo = false -- Charge players per tattoo. Config.TattooCost will become the cost of 1 tattoo. The cost can be overridden by adding `cost` key in shared/tattoos.lua for specific tattoos
 
 -- Only set this to true if you're using rcore_tattoos
 Config.RCoreTattoosCompatibility = false
@@ -78,6 +80,16 @@ Config.UseOxRadial = false -- Set to true to use ox_lib radial menu, both this a
 Config.EnablePedsForShops = true
 Config.EnablePedsForClothingRooms = true
 Config.EnablePedsForPlayerOutfitRooms = true
+
+-- Shop types that are switched off: their zones, blips, target peds and purchases are removed at start (shared/stores.lua
+-- filters them out of Config.Stores). Clothing comes from vMenu (outfits and accessories only), and face / heritage are chosen once in
+-- character creation, so only barber and tattoo shops stay open.
+Config.DisabledStoreTypes = { clothing = true, surgeon = true }
+
+-- Clothing changed outside this resource (vMenu outfits, props) is saved to the character's stored appearance after it
+-- has stayed the same for a few seconds: clothes only, hair / face / tattoos always come from the stored look. Keeps
+-- /reloadskin, relogs and the barber / tattoo shops from putting old clothes back.
+Config.PersistExternalClothing = { enabled = true, settleMs = 5000 }
 
 Config.EnablePedMenu = true
 Config.PedMenuGroup = "group.admin" -- On ESX the ped menu is also available as /skin unless esx_skin is running
@@ -638,7 +650,9 @@ Config.Stores = {
     }
 }
 
-
+-- Job / gang clothing rooms: off, uniforms come from vMenu (re-enable with entries like the example below)
+Config.ClothingRooms = {}
+--[[ Example (job = ND group name):
 Config.ClothingRooms = {
     {
         job = "police",
@@ -658,6 +672,7 @@ Config.ClothingRooms = {
         }
     }
 }
+]]
 
 
 Config.PlayerOutfitRooms = {

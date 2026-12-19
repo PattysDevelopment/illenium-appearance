@@ -130,6 +130,8 @@ elseif Framework.ESX() then
     RegisterNetEvent("esx:onPlayerLogout", forgetRequiredAppearance)
 elseif Framework.Ox() then
     AddEventHandler("ox:playerLogout", forgetRequiredAppearance)
+elseif Framework.ND() then
+    RegisterNetEvent("ND:characterUnloaded", forgetRequiredAppearance)
 end
 
 -- qs-inventory turns worn clothes into items; it asks clothing menus to pause that while open
