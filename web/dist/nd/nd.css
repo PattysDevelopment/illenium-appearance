@@ -1,0 +1,571 @@
+/*
+    ND look for the default illenium-appearance UI: the same palette, type and spacing as the ND_Characters screens and
+    vMenu (dark slate panels, Inter, hairline borders, light blue accent). Pair it with the "nd" theme in shared/theme.lua.
+
+    The selectors are the styled-components ids (sc-*) of assets/index-DOc7kZ4i.js. They are prefixed with #root so they
+    outrank the rules styled-components injects at runtime without needing !important.
+*/
+
+:root {
+    --bg: rgba(13, 17, 23, 0.94);
+    --surface: #161b22;
+    --surface-2: #1c232c;
+    --field: #0d1117;
+    --border: rgba(255, 255, 255, 0.07);
+    --border-strong: rgba(255, 255, 255, 0.12);
+    --text: #e6edf3;
+    --text-muted: #8b96a3;
+    --text-dim: #5d6773;
+    --accent: #6cc0f0;
+    --accent-soft: rgba(108, 192, 240, 0.12);
+    --accent-line: rgba(108, 192, 240, 0.45);
+    --danger: #f07178;
+    --radius: 10px;
+    --radius-sm: 7px;
+}
+
+#root,
+#root * {
+    font-family: "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+#root {
+    color: var(--text);
+}
+
+#root button {
+    font-family: inherit;
+}
+
+/* Nothing in the editor grows, bounces or casts a shadow */
+#root [class*="sc-"],
+#root [class*="sc-"]:hover,
+#root [class*="sc-"]:active {
+    transform: none;
+    box-shadow: none;
+}
+
+/* ---- Sidebar ---- */
+
+#root .sc-iqA-dME {
+    width: 24vw;
+    min-width: 340px;
+    max-width: 420px;
+    padding: 24px 18px 22px;
+    background: var(--bg);
+    border-right: 1px solid var(--border);
+    overflow-y: auto;
+}
+
+#root .sc-iqA-dME::before {
+    content: "Appearance";
+    width: 100%;
+    flex-shrink: 0;
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--text);
+}
+
+#root .sc-iqA-dME::-webkit-scrollbar {
+    width: 4px;
+}
+
+#root .sc-iqA-dME::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#root .sc-iqA-dME::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: 2px;
+}
+
+/* Small secondary buttons: Randomize appearance, Remove all tattoos, Apply */
+#root .sc-giAsie {
+    min-height: 34px;
+    padding: 0 12px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+    background: transparent;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    transition: color 0.12s, border-color 0.12s, background 0.12s;
+}
+
+#root .sc-giAsie:hover {
+    color: var(--text);
+    background: var(--surface-2);
+    border-color: var(--border-strong);
+}
+
+#root .sc-iqA-dME > .sc-giAsie {
+    margin-bottom: 14px;
+}
+
+/* ---- Sections ---- */
+
+#root .sc-bdnzsD {
+    color: var(--text);
+}
+
+#root .sc-bdnzsD + div {
+    margin-top: 6px;
+}
+
+/* Section header; the open one gets accent text on an accent tint (theme primaryBackground / fontColorSelected) */
+#root .sc-gtstiM {
+    height: 42px;
+    padding: 0 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    transition: background 0.12s, border-color 0.12s;
+}
+
+/* Hover and open colours come from the theme (patched section header in assets/) */
+#root .sc-gtstiM:hover {
+    border-color: var(--border-strong);
+}
+
+#root .sc-gtstiM span {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+
+#root .sc-gtstiM svg {
+    width: 14px;
+    height: 14px;
+    opacity: 0.7;
+}
+
+#root .sc-dlnkXd {
+    padding: 0 0 4px;
+}
+
+/* Group card inside a section ("Face", "Nose", "Hair" ...) */
+#root .sc-hKFvXS {
+    margin-top: 8px;
+    padding: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+#root .sc-hKFvXS span {
+    color: var(--text);
+    font-size: 13px;
+}
+
+#root .sc-hKFvXS > span {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+#root .sc-eCAnMj {
+    margin-top: 12px;
+}
+
+#root .sc-eCAnMj > div + div {
+    margin-top: 14px;
+}
+
+/* Field labels: name on the left, value on the right */
+#root .sc-jSFhCs > span,
+#root .sc-iCoImS > span,
+#root .sc-fujAbj > span,
+#root .sc-pNXED > span {
+    font-weight: 400;
+}
+
+#root .sc-jSFhCs > span small,
+#root .sc-iCoImS > span small,
+#root .sc-fujAbj > span small,
+#root .sc-pNXED > span small {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+#root .sc-jSFhCs > span small:last-child,
+#root .sc-iCoImS > span small:last-child,
+#root .sc-fujAbj > span small:last-child,
+#root .sc-pNXED > span small:last-child {
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---- Controls ---- */
+
+/* Arrow buttons beside the model list and number fields */
+#root .sc-gKzZqJ > button,
+#root .sc-iCoImS > div button {
+    min-width: 32px;
+    color: var(--text-muted);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    transition: color 0.12s, border-color 0.12s;
+}
+
+#root .sc-gKzZqJ > button {
+    height: 36px;
+}
+
+#root .sc-gKzZqJ > button:hover,
+#root .sc-iCoImS > div button:hover {
+    color: var(--text);
+    background: var(--surface-2);
+    border-color: var(--border-strong);
+}
+
+#root .sc-gKzZqJ > button svg,
+#root .sc-iCoImS > div button svg {
+    width: 12px;
+    height: 12px;
+}
+
+#root .sc-gKzZqJ > div {
+    margin: 0 6px;
+}
+
+#root .sc-iCoImS > div {
+    height: 32px;
+    margin-top: 8px;
+}
+
+#root .sc-iCoImS > div input {
+    margin: 0 6px;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+    background: var(--field);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+}
+
+#root .sc-iCoImS > div input:focus {
+    border-color: var(--accent-line);
+}
+
+/* Sliders */
+#root .sc-fujAbj > div {
+    margin-top: 10px;
+}
+
+#root .sc-fujAbj > div > small {
+    min-width: 14px;
+    font-size: 10px;
+    font-weight: 400;
+    text-align: center;
+    color: var(--text-dim);
+}
+
+#root .sc-fujAbj input[type="range"] {
+    height: 4px;
+    margin: 0 10px;
+    background: var(--border-strong);
+    border-radius: 2px;
+}
+
+#root .sc-fujAbj input[type="range"]::-webkit-slider-thumb {
+    width: 14px;
+    height: 14px;
+    background: var(--accent);
+    border: 2px solid var(--field);
+    border-radius: 50%;
+}
+
+/* Colour swatches */
+#root .sc-pNXED > div {
+    gap: 4px;
+}
+
+#root .sc-jrsLxi {
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    border-radius: 5px;
+}
+
+/* Dropdowns (model, tattoos); the open menu is portalled to <body>, outside #root */
+#root [class*="__control"] {
+    min-height: 36px;
+    margin-top: 8px;
+    background: var(--field);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    box-shadow: none;
+}
+
+#root [class*="__control"]:hover,
+#root [class*="__control--is-focused"] {
+    border-color: var(--border-strong);
+}
+
+#root [class*="__single-value"],
+#root [class*="__input-container"],
+#root [class*="__placeholder"] {
+    font-size: 13px;
+    color: var(--text);
+}
+
+#root [class*="__indicator-separator"] {
+    background-color: var(--border);
+}
+
+#root [class*="__indicator"] {
+    color: var(--text-muted);
+}
+
+#root [class*="__indicator"]:hover {
+    color: var(--text);
+}
+
+body [class*="__menu "] {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    box-shadow: none;
+}
+
+body [class*="__menu-list"] {
+    padding: 4px;
+    background: transparent;
+}
+
+body [class*="__menu-list"]::-webkit-scrollbar {
+    width: 4px;
+}
+
+body [class*="__menu-list"]::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: 2px;
+}
+
+body [class*="__option"] {
+    width: 100%;
+    font-size: 13px;
+    color: var(--text);
+    border-radius: 5px;
+}
+
+body [class*="__option--is-focused"] {
+    background: var(--surface-2);
+}
+
+body [class*="__option--is-selected"] {
+    color: var(--accent);
+    background: var(--accent-soft);
+}
+
+/* Outfits */
+#root .sc-cBooZL {
+    padding: 8px 10px;
+    font-size: 13px;
+    color: var(--text);
+    background: var(--field);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+}
+
+#root .sc-cBooZL:focus {
+    background: var(--field);
+    border-color: var(--accent-line);
+}
+
+#root .sc-cBooZL::placeholder {
+    color: var(--text-dim);
+}
+
+#root .sc-jcwnNN {
+    min-height: 34px;
+    padding: 0 12px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+}
+
+#root .sc-jcwnNN:hover:not(:disabled) {
+    color: var(--text);
+    background: var(--surface-2);
+    border-color: var(--border-strong);
+}
+
+#root .sc-carGRO + .sc-carGRO {
+    margin-top: 8px;
+}
+
+#root .sc-iBzFFQ {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-radius: 5px;
+}
+
+/* ---- Toolbar beside the sidebar (camera, turn, save, exit) ---- */
+
+#root .sc-dlMBFN {
+    padding: 24px 0 24px 12px;
+}
+
+#root .sc-dlMBFN > * + * {
+    margin-top: 8px;
+}
+
+#root .sc-cxNJjd {
+    padding-left: 10px;
+}
+
+#root .sc-cxNJjd > * + * {
+    margin-left: 8px;
+}
+
+#root .sc-kfYnyW,
+#root .sc-fKgIoP,
+#root .sc-iwakQh {
+    width: 40px;
+    height: 40px;
+    color: var(--text-muted);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    transition: color 0.12s, border-color 0.12s;
+}
+
+#root .sc-kfYnyW:hover,
+#root .sc-fKgIoP:hover {
+    color: var(--text);
+    background: var(--bg);
+    border-color: var(--border-strong);
+}
+
+#root .sc-kfYnyW:active,
+#root .sc-fKgIoP:active {
+    color: var(--accent);
+    background: var(--bg);
+    border-color: var(--accent-line);
+}
+
+#root .sc-kfYnyW svg,
+#root .sc-fKgIoP svg,
+#root .sc-iwakQh svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* ---- Camera bar at the bottom ---- */
+
+#root .sc-kLoinD {
+    padding: 4px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+#root .sc-jJMHOF {
+    height: 30px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+    border-radius: var(--radius-sm);
+}
+
+#root .sc-jJMHOF:hover {
+    color: var(--text);
+    background: var(--surface-2);
+}
+
+#root .sc-gXfUjS {
+    font-size: 11px;
+    color: var(--text-muted);
+    background: rgba(13, 17, 23, 0.7);
+    border-radius: 5px;
+}
+
+/* ---- Save / exit confirmation ---- */
+
+/* The overlay stays full screen so it still blocks the editor; the card behind the text is drawn by ::before */
+#root .sc-lmgRXI {
+    isolation: isolate;
+    font-size: 13px;
+    text-transform: none;
+    text-shadow: none;
+    color: var(--text-muted);
+    background: rgba(5, 8, 12, 0.55);
+}
+
+#root .sc-lmgRXI::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: -1;
+    width: 380px;
+    height: 176px;
+    transform: translate(-50%, -50%);
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+}
+
+#root .sc-lmgRXI > p {
+    max-width: 330px;
+    margin-bottom: 6px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+#root .sc-lmgRXI > span {
+    max-width: 330px;
+}
+
+#root .sc-iJCSSv {
+    width: 332px;
+    gap: 10px;
+    margin-top: 26px;
+}
+
+#root .sc-iJCSSv button {
+    height: 40px;
+    width: auto;
+    flex: 1;
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: none;
+    text-shadow: none;
+    opacity: 1;
+    color: var(--text);
+    background: transparent;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    transition: background 0.12s, border-color 0.12s;
+}
+
+#root .sc-iJCSSv button:hover {
+    transform: none;
+    text-shadow: none;
+    background: var(--surface-2);
+}
+
+#root .sc-iJCSSv button:first-child {
+    color: #0d1117;
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+#root .sc-iJCSSv button:first-child:hover {
+    background: #84cbf3;
+    border-color: #84cbf3;
+}

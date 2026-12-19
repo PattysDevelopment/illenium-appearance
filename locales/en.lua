@@ -3,7 +3,7 @@ Locales["en"] = {
         modal = {
             save = {
                 title = "Save customization",
-                description = "You will remain ugly"
+                description = "Your changes will be applied to your character"
             },
             exit = {
                 title = "Exit customization",
