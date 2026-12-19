@@ -146,6 +146,7 @@ The menu UI is chosen per server. `web/dist/index.html` is a loader that opens t
 - `Config.UI = "default"` in `shared/config.lua`, or the replicated convar `setr illenium-appearance:ui <variant>` in `server.cfg` (it takes priority over `Config.UI`). An unknown variant falls back to `default`.
 - Shipped variants:
   - `default`: the illenium-appearance UI.
+  - `nd` (this fork's default): the `default` UI restyled to match vMenu and the ND_Characters screens (dark slate panels, Inter, light blue accent). `web/dist/nd/assets` is a copy of the `default` bundle with the reported variant name set to `nd` and a flatter section header; `web/dist/nd/nd.css` targets that bundle's styled-components ids, so replace both together if the `default` UI is rebuilt. Use it with `Config.Theme.currentTheme = "nd"`.
   - `chase`: ported from [chase5m/illenium-appearance](https://github.com/chase5m/illenium-appearance) (MIT; `web/dist/chase/LICENSE` and `NOTICE`).
   - `murderface`: ported from [fruitmob/murderface-appearance](https://github.com/fruitmob/murderface-appearance) (MIT; `web/dist/murderface/LICENSE` and `NOTICE`).
 - Optional features (orbit camera, random outfit, thumbnails, clothing items, ...) are used only when the config enables them and the running variant reports support for them; a variant that lacks one simply does not show it.

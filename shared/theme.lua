@@ -1,6 +1,21 @@
 Config.Theme = {
-    currentTheme = "qb-core",
+    currentTheme = "nd",
     themes = {
+        {
+            -- Matches vMenu and the ND_Characters screens; made for the "nd" UI variant (web/dist/nd)
+            id = "nd",
+            borderRadius = "7px",
+            fontColor = "230, 237, 243",
+            fontColorHover = "230, 237, 243",
+            fontColorSelected = "108, 192, 240",
+            fontFamily = "Inter",
+            primaryBackground = "24, 38, 49",
+            primaryBackgroundSelected = "24, 38, 49",
+            secondaryBackground = "22, 27, 34",
+            scaleOnHover = false,
+            sectionFontWeight = "600",
+            smoothBackgroundTransition = false
+        },
         {
             id = "default",
             borderRadius = "4px",
