@@ -57,6 +57,7 @@ local SERVER_FILES = {
     "server/framework/esx/main.lua",
     "server/framework/esx/migrate.lua",
     "server/framework/ox/main.lua",
+    "server/framework/nd/main.lua",
     "server/util.lua",
     "server/validation.lua",
     "server/server.lua",
@@ -75,7 +76,7 @@ local SERVER_FILES = {
 -- Pure data files, parsed once (shared/tattoos.lua is ~7000 lines) and deep-copied into every environment
 local DATA_FILES = { ["shared/tattoos.lua"] = "Tattoos", ["shared/peds.lua"] = "Peds" }
 
-local FRAMEWORK_RESOURCES = { qbx = "qbx_core", qb = "qb-core", esx = "es_extended", ox = "ox_core" }
+local FRAMEWORK_RESOURCES = { qbx = "qbx_core", qb = "qb-core", esx = "es_extended", ox = "ox_core", nd = "ND_Core" }
 
 local function deepCopy(value, seen)
     if type(value) ~= "table" then
@@ -649,6 +650,53 @@ local function installFramework(H, name)
             end
             return require(module)
         end
+    elseif name == "nd" then
+        -- ND_Core: characters by server id (getPlayer) or by key (getPlayers "id"); money is never touched by the layer.
+        -- p.metadata is the character's metadata; H.ndSaves lists the keys passed to character.save(key)
+        H.ndSaves = {}
+        local function character(p)
+            p.metadata = p.metadata or {}
+            local groups = p.groups or {}
+            return {
+                id = p.charId,
+                source = p.src,
+                gender = p.gender,
+                cash = p.cash,
+                bank = p.bank,
+                groups = groups,
+                metadata = p.metadata,
+                setMetadata = function(key, value)
+                    p.metadata[key] = value
+                    return p.metadata
+                end,
+                save = function(key)
+                    H.ndSaves[#H.ndSaves + 1] = { charId = p.charId, key = key }
+                    return true
+                end,
+                getJob = function()
+                    for groupName, info in pairs(groups) do
+                        if info.isJob then
+                            return groupName, info
+                        end
+                    end
+                end,
+            }
+        end
+        H.resourceExports.ND_Core = {
+            getPlayer = function(_, src)
+                local p = player(src)
+                return p and character(p) or nil
+            end,
+            getPlayers = function(_, key, value, returnArray)
+                local list = {}
+                for _, p in pairs(H.players) do
+                    if p.loaded and key == "id" and p.charId == value then
+                        list[#list + 1] = character(p)
+                    end
+                end
+                return list
+            end,
+        }
     end
 end
 
@@ -763,7 +811,7 @@ local function installInventory(H)
 end
 
 ---Creates an environment with the resource loaded.
----opts.framework: "qbx" (default), "qb", "esx" or "ox"
+---opts.framework: "qbx" (default), "qb", "esx", "ox" or "nd"
 ---opts.config(Config, H): edits Config after the shared files (config, peds, tattoos, ...), before any server file runs
 ---opts.before(H): runs before the server files (players, resources, exports of other resources)
 ---opts.resources: extra resource names started (e.g. Badger_Discord_API)
@@ -1039,6 +1087,8 @@ function Cfx.new(opts)
             gangs = spec.gangs,
             job2 = spec.job2,
             groups = spec.groups,
+            metadata = spec.metadata,
+            gender = spec.gender,
             permissions = spec.permissions,
             name = spec.name or ("Player" .. src),
             discord = spec.discord,
@@ -1271,6 +1321,10 @@ function Cfx.new(opts)
             loadInto(env, path)
         end
     end
+    -- The specs exercise the paid shop machinery (prices, per-tattoo ledger, refunds) with upstream's prices; the shipped
+    -- config makes every shop free (no economy), so pin the paid defaults here and let a spec's opts.config change them
+    env.Config.ClothingCost, env.Config.BarberCost, env.Config.TattooCost, env.Config.SurgeonCost = 100, 100, 100, 100
+    env.Config.ChargePerTattoo = true
     if opts.config then
         opts.config(env.Config, H)
     end
