@@ -41,6 +41,32 @@ local function new(shopType, opts)
 end
 
 describe("ND framework layer", function()
+    it("only lets a character save peds of its own gender (Config.LockPedToGender)", function()
+        local H = new("barber", { gender = "Female", stored = false })
+        local save = function(model, stored)
+            return H.run(H.env.Validation.ResolveFreeSave, 1, "42", Cfx.appearance({ model = model }), { stored = stored })
+        end
+        assert.are.same({ nil, "model_not_allowed" }, { save("mp_m_freemode_01") })
+        assert.are.same({ nil, "model_not_allowed" }, { save("a_c_chop") })
+        assert.are.equal("mp_f_freemode_01", save("mp_f_freemode_01").model)
+        -- A look saved before the lock keeps its model
+        assert.are.equal("mp_m_freemode_01", save("mp_m_freemode_01", Cfx.appearance({ model = "mp_m_freemode_01" })).model)
+        assert.are.equal("Female", H.run(function() return H.env.Framework.GetPlayerGender(1) end))
+    end)
+
+    it("matches ped names to a gender", function()
+        local H = new("barber")
+        local fits = function(model, gender)
+            return H.run(function() return H.env.Framework.PedMatchesGender(model, gender) end)
+        end
+        assert.is_true(fits("mp_f_freemode_01", "Female"))
+        assert.is_false(fits("mp_m_freemode_01", "f"))
+        assert.is_true(fits("s_m_y_cop_01", "Male"))
+        assert.is_false(fits("a_f_y_beach_01", "Male"))
+        assert.is_false(fits("a_c_chop", "Male"))
+        assert.is_true(fits("my_addon_ped", "Female"))
+    end)
+
     it("uses the ND charid as the character key", function()
         local H = new("barber")
         assert.are.equal("42", H.run(function() return H.env.Framework.GetPlayerID(1) end))

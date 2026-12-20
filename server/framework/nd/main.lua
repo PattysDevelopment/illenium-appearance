@@ -42,6 +42,16 @@ local function toGroup(name, info)
     }
 end
 
+-- The character's gender from ND_Characters ("Male" / "Female"), for Config.LockPedToGender
+function Framework.GetPlayerGender(src)
+    local character = getCharacter(src)
+    local gender = character and character.gender
+    if type(gender) == "string" and gender:lower():sub(1, 1) == "f" then
+        return "Female"
+    end
+    return character and "Male" or nil
+end
+
 function Framework.GetPlayerID(src)
     local character = getCharacter(src)
     if character then

@@ -55,3 +55,22 @@ end
 if not Framework.Name then
     print("^1[illenium-appearance] No supported framework is started (qbx_core, ox_core, es_extended, qb-core or ND_Core). Make sure your framework starts before illenium-appearance.^0")
 end
+
+-- Config.LockPedToGender: does a ped model fit a character gender ("m" / "f", or "Male" / "Female")?
+-- Human peds carry the gender in their name (mp_m_freemode_01, a_f_y_beach_01); animals (a_c_*) never fit.
+-- Add-on peds without a gender token fit either, since their gender can't be told from the name.
+function Framework.PedMatchesGender(model, gender)
+    if type(model) ~= "string" or type(gender) ~= "string" or gender == "" then
+        return true
+    end
+    gender = gender:lower():sub(1, 1) == "f" and "f" or "m"
+    local name = model:lower()
+    if name:find("^a_c_") then
+        return false
+    end
+    local token = name:match("^%a+_([mf])_")
+    if not token then
+        return true
+    end
+    return token == gender
+end

@@ -523,8 +523,23 @@ local function isPedAllowedForPlayer(src, model)
 end
 
 -- Freemode models, the stored model, or (unless freemodeOnly) a ped the player may pick from Config.Peds
+-- Config.LockPedToGender: a new model must fit the character's gender (a look already stored is kept as it is)
+local function fitsCharacterGender(src, model)
+    if not Config.LockPedToGender or not Framework.GetPlayerGender then
+        return true
+    end
+    local ok, gender = pcall(Framework.GetPlayerGender, src)
+    return not ok or Framework.PedMatchesGender(model, gender)
+end
+
 local function isModelAllowed(src, model, stored, freemodeOnly)
-    if FREEMODE_MODELS[model] or (type(stored) == "table" and model == stored.model) then
+    if type(stored) == "table" and model == stored.model then
+        return true
+    end
+    if not fitsCharacterGender(src, model) then
+        return false
+    end
+    if FREEMODE_MODELS[model] then
         return true
     end
     return not freemodeOnly and isPedAllowedForPlayer(src, model)
