@@ -91,15 +91,24 @@ local function allowedForPlayer(item)
 end
 
 -- Each model once: a ped listed in several entries (an open list and a gated one) would repeat in the UI's model list
+-- Config.LockPedToGender: only offer peds that match the character's gender (ND_Characters / framework gender).
+local function characterGender()
+    if not Config.LockPedToGender or not Framework or not Framework.GetPlayerGender then return nil end
+    local ok, gender = pcall(Framework.GetPlayerGender)
+    if not ok or type(gender) ~= "string" then return nil end
+    return gender
+end
+
 local function filterPedModelsForPlayer(pedConfigs)
     local playerPeds, listed = {}, {}
+    local gender = characterGender()
 
     for i = 1, #pedConfigs do
         local config = pedConfigs[i]
         if not isGated(config) or allowedForPlayer(config) then
             for j = 1, #config.peds do
                 local model = config.peds[j]
-                if not listed[model] then
+                if not listed[model] and (not gender or Framework.PedMatchesGender(model, gender)) then
                     listed[model] = true
                     playerPeds[#playerPeds + 1] = model
                 end

@@ -123,6 +123,10 @@ Config.NewCharacterSections = {
 
 Config.GenderBasedOnPed = true
 
+-- Only offer peds of the character's own gender in the ped menu (the female freemode ped for a female character,
+-- female story/ambient peds, and so on). Animals are left out too. Needs a framework that sets the gender (ND does).
+Config.LockPedToGender = true
+
 Config.AlwaysKeepProps = false
 
 Config.PersistUniforms = false -- Keeps Job / Gang Outfits on player reconnects / logout
